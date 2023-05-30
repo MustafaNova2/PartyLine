@@ -1,8 +1,8 @@
 {
     "swagger": "2.0",
     "info": {
-        "description": "Valkyrie REST API Specs. This service uses sessions for authentication",
-        "title": "Valkyrie API",
+        "description": "REST API Specs. This service uses sessions for authentication",
+        "title": "API",
         "contact": {},
         "license": {
             "name": "Apache 2.0"

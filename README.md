@@ -1,54 +1,34 @@
-[![Go Report Card](https://goreportcard.com/badge/github.com/sentrionic/Valkyrie)](https://goreportcard.com/report/github.com/sentrionic/Valkyrie)
+# PartyLine
 
-# Valkyrie
+Features
+- The application provides full CRUD functionality for messages, channels, and servers.
+- User authentication is handled using Express sessions.
+- Access to channels and WebSocket connections is restricted to authorized members.
+- The system supports real-time events for instant updates.
+- File uploads, including avatars, icons, and message attachments, are stored on Amazon S3.
+- Users can communicate through direct messaging.
+- The platform allows the creation and use of private channels.
+- A friend system enables users to connect with each other.
+- A notification system keeps users informed about relevant activities.
+- Basic moderation tools are available for server owners, including deleting messages, and kicking or banning members.
+- The application includes a basic voice chat feature, supporting one voice channel per server with options to mute and deafen users.
 
-<p align="center">
-  <img src="https://harmony-cdn.s3.eu-central-1.amazonaws.com/logo.png">
-</p>
+## Technologies
 
-A [Discord](https://discord.com) clone using [React](https://reactjs.org/) and [Go](https://golang.org/).
-
-**Notes:**
-
-- The design does not fully match the current design of Discord anymore.
-- For the old [Socket.io](https://socket.io/) stack using [NestJS](https://nestjs.com/) check out the [v1](https://github.com/sentrionic/Valkyrie/tree/v1) branch.
-
-## Video
-
-https://user-images.githubusercontent.com/38354571/137365365-a7fe91d6-51d7-4739-8742-f68517223f8f.mp4
-
-## Features
-
-- Message, Channel, Server CRUD
-- Authentication using Express Sessions
-- Channel / Websocket Member Protection
-- Realtime Events
-- File Upload (Avatar, Icon, Messages) to S3
-- Direct Messaging
-- Private Channels
-- Friend System
-- Notification System
-- Basic Moderation for the guild owner (delete messages, kick & ban members)
-- Basic Voice Chat (one voice channel per guild + mute & deafen)
-
-## Stack
-
-### Server
+### Backend
 
 - [Gin](https://gin-gonic.com/) for the HTTP server
 - [Gorilla Websockets](https://github.com/gorilla/websocket) for WS communication
 - [Gorm](https://gorm.io/) as the database ORM
-- PostgreSQL to save all data
-- Redis for storing sessions and reset tokens
-- S3 for storing files and Gmail for sending emails
+- PostgreSQL
+- Redis
+- S3
 
-### Web
+### Frontend
 
 - React with [Chakra UI](https://chakra-ui.com/)
-- [React Query](https://react-query.tanstack.com/) & [Zustand](https://github.com/pmndrs/zustand) for state management
+- [React Query](https://react-query.tanstack.com/) & [Zustand](https://github.com/pmndrs/zustand)
 - [Typescript](https://www.typescriptlang.org/)
-
-For the mobile app using Flutter check out [ValkyrieApp](https://github.com/sentrionic/ValkyrieApp)
 
 ---
 
@@ -67,7 +47,7 @@ or alternatively copy the commands into your CLI.
 - `Required`
 
         PORT=4000
-        DATABASE_URL=postgresql://<username>:<password>@localhost:5432/valkyrie
+        DATABASE_URL=postgresql://<username>:<password>@localhost:5432/partyLine
         REDIS_URL=redis://localhost:6379
         CORS_ORIGIN=http://localhost:3000
         SECRET=SUPERSECRET
@@ -83,9 +63,7 @@ or alternatively copy the commands into your CLI.
         GMAIL_USER=GMAIL_USER
         GMAIL_PASSWORD=GMAIL_PASSWORD
 
-5. Run `go run github.com/sentrionic/valkyrie` to run the server
-
-**Alternatively**: If you only want to run the backend without installing Go and all dependencies, you can download the pre compiled server from the [Release tab](https://github.com/sentrionic/Valkyrie/releases) instead. You will still need to follow the above steps 1, 2 and 4.
+5. Run `go run github.com/MustafaNova2/PartyLine` to run the server
 
 ### Web
 
@@ -100,10 +78,6 @@ or alternatively copy the commands into your CLI.
 Once the server is running go to `localhost:<PORT>/swagger/index.html` to see all the HTTP endpoints
 and `localhost:<PORT>` for all the websockets events.
 
-## Tests
-
-All tests are run on all push and pull requests. Only if they are successful it will run the other Github Actions to automatically deploy the updates.
-
 ### Server
 
 All routes in `handler` have tests written for them.
@@ -112,28 +86,4 @@ Function calls in the `service` directory that do not just delegate work to the 
 
 Run `go test -v -cover ./service/... ./handler/...` (`make test`) to run all tests
 
-Additionally this repository includes E2E tests for all successful requests. To run them you
-have to have Postgres and Redis running in Docker and then run `go test github.com/sentrionic/valkyrie` (`make e2e`).
-
-### Web
-
-Most `useQuery` hooks have tests written for them.
-
-To run them use `yarn test`.
-
-Additionally [Cypress](https://www.cypress.io/) is used for E2E testing.
-
-To run them you need to have the server and the client running.
-After that run `yarn cypress` to open the test window.
-
-**Note**: For unkown reasons websockets connection only randomly work during Cypress runs, which makes testing them impossible.
-
-## Credits
-
-[Ben Awad](https://github.com/benawad): The inital project is based on his Slack tutorial series and I always look at his repositories for inspiration.
-
-[Jacob Goodwin](https://github.com/JacobSNGoodwin/memrizr): This backend is built upon his tutorial series and uses his backend structure.
-
-[Jeroen de Kok](https://dev.to/jeroendk/building-a-simple-chat-application-with-websockets-in-go-and-vue-js-gao): The websockets structure is based on his tutorial.
-
-[ericellb](https://github.com/ericellb/React-Discord-Clone): His repository helped me implement voice chat.
+Thats it!

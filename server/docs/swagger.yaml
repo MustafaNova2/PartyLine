@@ -320,10 +320,10 @@ definitions:
 host: localhost:<PORT>
 info:
   contact: {}
-  description: Valkyrie REST API Specs. This service uses sessions for authentication
+  description: REST API Specs. This service uses sessions for authentication
   license:
     name: Apache 2.0
-  title: Valkyrie API
+  title: API
   version: "1.0"
 paths:
   /account:
