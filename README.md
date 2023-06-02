@@ -1,6 +1,7 @@
 # PartyLine
 
-Features
+
+## Features
 - The application provides full CRUD functionality for messages, channels, and servers.
 - User authentication is handled using Express sessions.
 - Access to channels and WebSocket connections is restricted to authorized members.
